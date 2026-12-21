@@ -1,23 +1,23 @@
 # scripting
 
-Operational scripting toolkit built from hands-on academic IT and instructional operations.
+These examples use sample data to demonstrate checks I used in academic operations. The reconciliation example runs independently of Gradent.
 
 ## Why this repository exists
 
-This repository captures the scripting patterns I used and refined across two core roles:
+I drew on two roles when building these examples.
 
-- **Systems & Data Analyst / System Programmer (FUTA, 2017-2023)** supporting admissions, examinations, results processing, and reporting workflows at scale
-- **Computer Technology Instructor (Pures College, 2024-2025)** teaching practical systems administration, networking, and data workflow implementation in lab environments
+- **System Programmer / Head of the System Programmer’s Office (FUTA, 2017-2023)** supporting admissions, examinations, results processing, and reporting workflows at scale
+- **IT Systems Support and Computer Instructor (Pures College, 2024-2025)** teaching practical systems administration, networking, and data workflow implementation in lab environments
 
 The goal is simple: turn recurring operations into reliable, auditable, and repeatable workflows across Linux and Windows, with outputs that can stand up to operational review.
 
 ## Professional profile
 
 - Information Systems Analyst and Computer Science professional (M.Tech. in Computer Science)
-- Experience supporting large academic IT operations handling **4,000+ student records/users**
+- At the Federal University of Technology, Akure (FUTA), my team supported systems serving **4,000+ cumulative users** at the Centre for Continuing Education.
 - Delivered data processing automation with Python, MySQL, Excel, and Google Sheets
 - Built workflows for reconciliation, result integrity checks, and audit-ready reporting
-- Managed practical IT instruction and assessment workflows for **250+ students**
+- Provided one-to-one technical support to **250+ students** across semesters at Pures College
 
 ## Professional context behind the scripts
 
@@ -42,14 +42,15 @@ These scripts reflect day-to-day operational needs from environments with high-v
 
 ## How these scripts were applied in practice
 
-### Systems & Data Analyst / System Programmer
+### System Programmer / Head of the System Programmer’s Office
 
 - supported recurring admissions and examination data cycles with Python, MySQL, Excel, and Google Sheets
 - reduced manual record handling risk through repeatable validation, reconciliation, and ETL routines
 - used discrepancy reports and integrity checks to prepare result data before publication workflows
-- supported operational systems handling 4,000+ records/users, where repeatability and auditability were essential
+- checked **800+ student records per academic cycle** using SQL and Excel at FUTA’s Centre for Continuing Education
+- delivered **250+ reports per academic or programme cycle** at the Centre
 
-### Computer Technology Instructor
+### IT Systems Support and Computer Instructor
 
 - used script-driven data validation examples to teach practical SQL/Python workflows
 - adapted the same reconciliation and quality-check patterns for student lab assignments and project assessments
