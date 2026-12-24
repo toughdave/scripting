@@ -20,12 +20,12 @@ function applyValidationRules() {
 
   // Column mapping (A=1, B=2, ...)
   // A: student_id (required text)
-  // C: email (must contain @)
+  // D: email (must contain @)
   // G: score (number between 0 and 100)
   // H: status (open|closed|in_progress|completed)
 
   const studentIdRange = sheet.getRange(2, 1, lastRow - 1, 1);
-  const emailRange = sheet.getRange(2, 3, lastRow - 1, 1);
+  const emailRange = sheet.getRange(2, 4, lastRow - 1, 1);
   const scoreRange = sheet.getRange(2, 7, lastRow - 1, 1);
   const statusRange = sheet.getRange(2, 8, lastRow - 1, 1);
 
@@ -75,13 +75,13 @@ function exportSanitizedCsv() {
 
   rows.forEach(function(row) {
     const studentId = String(row[0] || '').trim();
-    const email = String(row[2] || '').trim();
+    const email = String(row[3] || '').trim();
     const scoreRaw = row[6];
     const status = String(row[7] || '').trim().toLowerCase();
 
     const score = Number(scoreRaw);
     const validEmail = email.indexOf('@') > 0;
-    const validScore = !isNaN(score) && score >= 0 && score <= 100;
+    const validScore = String(scoreRaw).trim() !== '' && !isNaN(score) && score >= 0 && score <= 100;
     const validStatus = ['open', 'closed', 'in_progress', 'completed'].indexOf(status) >= 0;
 
     if (studentId && validEmail && validScore && validStatus) {
