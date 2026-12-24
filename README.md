@@ -13,7 +13,7 @@ The goal is simple: turn recurring operations into reliable, auditable, and repe
 
 ## Professional profile
 
-- Information Systems Analyst and Computer Science professional (M.Tech. in Computer Science)
+- Application and systems support analyst with an M.Tech. in Computer Science
 - At the Federal University of Technology, Akure (FUTA), my team supported systems serving **4,000+ cumulative users** at the Centre for Continuing Education.
 - Delivered data processing automation with Python, MySQL, Excel, and Google Sheets
 - Built workflows for reconciliation, result integrity checks, and audit-ready reporting
@@ -172,12 +172,15 @@ python scripts/python/reconciliation/survivorship_merge_students.py \
   --summary reports/reconciliation_survivorship_summary.json \
   --priority target source
 
-# SLA at-risk report
+# Deadline report. The fixed date keeps the sample result repeatable:
+# 23 tasks overdue and 10 due within two days, from 140 rows.
+# Leave out --as-of to use today's date. Every open sample task is then overdue.
 python scripts/python/reporting/sla_at_risk_report.py \
   --input data/sample/exam_tasks.csv \
   --output reports/sla_at_risk.csv \
   --summary reports/sla_summary.json \
-  --threshold-days 2
+  --threshold-days 2 \
+  --as-of 2025-04-08
 
 # Config-driven ETL apply run
 python scripts/python/etl/etl_runner.py \
@@ -197,9 +200,12 @@ python scripts/python/systems/system_health_snapshot.py \
 python scripts/python/systems/db_smoke_test.py \
   --output reports/db_smoke.json
 
-# Excel workbook validation (replace with your workbook path)
+# Check the sheets and columns of the workbook created by the audit packet command above
+# (requires openpyxl). Without rules, the script only confirms that the file opens.
 python scripts/python/data_quality/excel_validate_workbook.py \
-  --input path/to/workbook.xlsx \
+  --workbook reports/audit_packet/audit_packet.xlsx \
+  --required-sheets Data Anomalies Summary \
+  --required-columns "Data:student_id,email,department,score,status" \
   --output reports/excel_validation_summary.json
 
 # Daily workflow wrappers
@@ -257,15 +263,18 @@ This matrix keeps each script family tied to clear run commands, expected output
 
 ## Portfolio alignment
 
-This toolkit maps directly to the types of projects I have delivered:
+These samples support five case studies on [davidoncloud.com](https://davidoncloud.com/projects.html). They use sample records, and this repository contains templates and scripts rather than a finished dashboard.
 
-1. **Academic Results Analytics Dashboard**
-   - feeds cleaner, validated datasets into BI layers
-   - supports anomaly tracking and KPI reliability
-2. **Admissions Data Quality Audit**
-   - applies duplicate detection, field validation, and reconciliation workflows
-3. **Examination Integrity Monitoring**
-   - structures checkpoint/SLA monitoring and evidence-oriented reporting
+1. [Reviewing results before publication](https://davidoncloud.com/projects/academic-results-analytics-dashboard.html)
+   - Power Query template that marks each record as a pass or fail
+2. [Checking admissions records](https://davidoncloud.com/projects/admissions-data-quality-audit.html)
+   - sample rows with a repeated student ID and two email addresses
+3. [Tracking exam readiness against deadlines](https://davidoncloud.com/projects/exam-operations-sla-tracker.html)
+   - deadline report for overdue tasks and tasks due soon
+4. [Checking a recurring report](https://davidoncloud.com/projects/operational-reporting-automation-pipeline.html)
+   - ETL runner that keeps the first row for each key
+5. [From a results backlog to same-day processing](https://davidoncloud.com/projects/student-records-reconciliation-hub.html)
+   - separate student ID check that runs independently of Gradent
 
 ## Dependencies
 
